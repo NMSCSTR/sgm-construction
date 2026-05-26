@@ -1,2 +1,8 @@
 Username: admin
 Password: admin123
+
+try {
+    # code...
+} catch (\Throwable $e) {
+    # code...
+}
