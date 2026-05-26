@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="200" height="220">
+  <defs>
+    <style>
+      .top  { fill: #40B862; }
+      .left { fill: #1C7030; }
+      .right{ fill: #2E9846; }
+      .edge { stroke: #0E4A1C; stroke-width: 2.2; fill: none; stroke-linejoin: round; }
+      .ltr  { stroke: rgba(255,255,255,0.94); stroke-width: 7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- CUBE FACES -->
+  <polygon class="top"   points="100,12  176,54 100,96  24,54"/>
+  <polygon class="left"  points="24,54   100,96 100,188 24,146"/>
+  <polygon class="right" points="100,96  176,54 176,146 100,188"/>
+
+  <!-- EDGES -->
+  <polygon class="edge"  points="100,12  176,54 100,96  24,54"/>
+  <polygon class="edge"  points="24,54   100,96 100,188 24,146"/>
+  <polygon class="edge"  points="100,96  176,54 176,146 100,188"/>
+  <line    class="edge"  x1="100" y1="96" x2="100" y2="188"/>
+
+  <!-- ===== S ON LEFT FACE ===== -->
+  <!-- Left face parallelogram: TL=24,54  TR=100,96  BR=100,188  BL=24,146 -->
+  <!-- S: top arc right→left, middle pivot, bottom arc left→right -->
+  <g clip-path="url(#lclip)">
+    <!-- Top half of S: curves from right side over to left -->
+    <path class="ltr" d="
+      M72,84 C72,72 64,68 55,68 C46,68 38,72 38,82
+      C38,92 46,96 55,96 L62,96
+      C71,96 78,100 78,110 C78,120 71,124 62,124
+      L40,124 C36,124 34,126 36,130
+    "/>
+  </g>
+
+  <!-- ===== G ON TOP FACE ===== -->
+  <!-- Top face: apex=100,12  right=176,54  center=100,96  left=24,54 -->
+  <!-- G centered in top face with isometric skew -->
+  <path class="ltr" transform="translate(100,54) skewX(-30) scale(1,0.577)"
+    d="M20,-22 A26,22 0 1 0 26,14 L8,14 L8,4"/>
+
+  <!-- ===== M ON RIGHT FACE ===== -->
+  <!-- Right face parallelogram: TL=100,96  TR=176,54  BR=176,146  BL=100,188 -->
+  <path class="ltr" d="
+    M114,108 L114,168
+    M114,108 L138,134 L162,108
+    M162,108 L162,168
+  "/>
+
+</svg>
